@@ -23,6 +23,7 @@ for (const s of scenarios) {
   if (s.expect.warranty_decision && decision !== s.expect.warranty_decision) fails.push(`decision ${decision} ≠ ${s.expect.warranty_decision}`);
   if ("escalated" in s.expect && Boolean(escalation) !== s.expect.escalated) fails.push(`escalated=${Boolean(escalation)}`);
   if (s.expect.priority && escalation?.priority !== s.expect.priority) fails.push(`priority ${escalation?.priority} ≠ ${s.expect.priority}`);
+  for (const f of s.expect.handover_fields || []) if (!escalation?.handover?.[f]) fails.push(`handover missing ${f}`);
   if (s.expect.mentions_any && !s.expect.mentions_any.some((w) => text.toLowerCase().includes(w.toLowerCase()))) fails.push(`reply mentions none of ${s.expect.mentions_any.join(", ")}`);
 
   if (fails.length === 0) passed++;
