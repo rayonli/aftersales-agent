@@ -10,7 +10,7 @@ const data = [
   `const PARTS = ${read("../data/parts.json").trim()};`,
   `const RULE_CASES = ${read("../evals/rule-cases.json").trim()};`,
 ].join("\n");
-const core = ["../src/warranty.js", "../src/tools.js", "../src/prompt.js"].map((p) => strip(read(p))).join("\n");
+const core = ["../src/warranty.js", "../src/outreach.js", "../src/metrics.js", "../src/tools.js", "../src/prompt.js"].map((p) => strip(read(p))).join("\n");
 
 const html = read("./template.html").replace("/*__DATA__*/", () => data).replace("/*__CORE__*/", () => core);
 mkdirSync(new URL("../dist/", import.meta.url), { recursive: true });

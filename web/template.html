@@ -197,7 +197,7 @@ footer { font-size: 12.5px; color: var(--muted); }
     <aside class="rail">
       <section class="panel" aria-label="Desk metrics">
         <div class="kpis">
-          <div class="kpi auto"><span class="v" id="k-auto">–</span><span class="l">Resolved without a person</span></div>
+          <div class="kpi auto"><span class="v" id="k-auto">–</span><span class="l">Resolved and stayed resolved</span></div>
           <div class="kpi"><span class="v" id="k-res">0</span><span class="l">Closed by the agent</span></div>
           <div class="kpi esc"><span class="v" id="k-esc">0</span><span class="l">Handed to a person</span></div>
         </div>
@@ -274,12 +274,14 @@ function renderCases(_rec, all) {
         <span class="pill ${escd ? (p1 ? "crit" : "warn") : "ok"}">${esc(c.status)}</span>
         ${escd ? `<span class="pill ${p1 ? "crit" : "info"}">${esc(c.priority)}</span>` : ""}
         <span class="pill info">${esc(c.category)}</span>${c.vin ? `<span class="mono">${esc(c.vin)}</span>` : ""}</div>
-      <div class="sum">${esc(c.summary)}</div><div class="res">${esc(c.resolution)}</div></article>`;
+      <div class="sum">${esc(c.summary)}</div><div class="res">${esc(c.resolution)}</div>${c.repeat_of ? `<div class="res">Repeat contact: ${esc(c.repeat_of)} came back.</div>` : ""}
+      ${c.handover ? `<details><summary>Handover packet</summary><pre>${esc(JSON.stringify(c.handover, null, 2))}</pre></details>` : ""}</article>`;
   }).join("");
   const resolved = all.filter((c) => c.status === "Resolved by agent").length;
   $("k-res").textContent = resolved;
   $("k-esc").textContent = all.length - resolved;
-  $("k-auto").textContent = all.length ? Math.round((resolved / all.length) * 100) + "%" : "–";
+  const m = computeMetrics(all);
+  $("k-auto").textContent = m.ai_resolution_with_quality_floor_pct == null ? "–" : m.ai_resolution_with_quality_floor_pct + "%";
 }
 
 const DECISION_PILL = { covered: "ok", offer_replacement: "info", not_covered: "warn", needs_diagnosis: "info", needs_human: "warn", escalate_safety: "crit" };
